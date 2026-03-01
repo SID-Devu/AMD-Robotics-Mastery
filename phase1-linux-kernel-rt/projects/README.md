@@ -83,9 +83,9 @@ struct sensor_sample {
 struct ring_buffer {
     struct sensor_sample data[RING_BUFFER_SIZE];
     atomic_uint_least64_t head;  /* Written by producer */
-    atomic_uint_least64_t tail;  /* Written by consumer */
     /* Padding to prevent false sharing between head and tail */
     char _pad[64 - sizeof(atomic_uint_least64_t)];
+    atomic_uint_least64_t tail;  /* Written by consumer */
 };
 
 static inline struct ring_buffer *ring_buffer_create(void)
@@ -491,8 +491,9 @@ int main(int argc, char *argv[])
     printf("  Max wakeup jitter:  %ld μs\n",
            atomic_load(&stats.max_jitter_ns) / NSEC_PER_US);
 
-    double drop_pct = 100.0 * atomic_load(&stats.dropped) /
-                      (atomic_load(&stats.produced) + atomic_load(&stats.dropped));
+    double drop_pct = atomic_load(&stats.produced) > 0
+        ? 100.0 * atomic_load(&stats.dropped) / atomic_load(&stats.produced)
+        : 0.0;
     printf("  Drop rate:          %.4f%%\n", drop_pct);
     printf("═══════════════════════════════════════════════════\n");
 

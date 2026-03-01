@@ -256,7 +256,11 @@ def simulate_robot_gps():
     # Mark GPS blackouts
     for i in range(N-1):
         if not gps_available[i] and (i == 0 or gps_available[i-1]):
-            ax.axvspan(times[i], times[i], color='red', alpha=0.3)
+            # Find end of blackout period
+            j = i
+            while j < N and not gps_available[j]:
+                j += 1
+            ax.axvspan(times[i], times[min(j, N-1)], color='red', alpha=0.3, label='GPS blackout' if i == 0 or gps_available[i-1] else None)
     ax.set_ylabel("Position (m)")
     ax.legend(loc='upper left')
     ax.grid(True)
@@ -580,9 +584,9 @@ def simulate_ekf():
         (measurements[:, 0] - true_state[:, 0])**2 +
         (measurements[:, 1] - true_state[:, 1])**2
     )
-    print(f"GPS RMSE:  {np.mean(meas_error):.2f} m")
-    print(f"EKF RMSE:  {np.mean(pos_error):.2f} m")
-    print(f"Improvement: {np.mean(meas_error)/np.mean(pos_error):.1f}×")
+    print(f"GPS RMSE:  {np.sqrt(np.mean(meas_error**2)):.2f} m")
+    print(f"EKF RMSE:  {np.sqrt(np.mean(pos_error**2)):.2f} m")
+    print(f"Improvement: {np.sqrt(np.mean(meas_error**2))/np.sqrt(np.mean(pos_error**2)):.1f}×")
 
 
 if __name__ == "__main__":

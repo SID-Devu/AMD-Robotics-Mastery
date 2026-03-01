@@ -191,10 +191,10 @@ Check off topics as you complete them. Be honest — only check when you can exp
 - [ ] Autonomous waypoint following
 - [ ] Completed all exercises
 
-### 03 – GPU Perception
+### 03 – Perception Pipeline
 - [ ] Real-time object detection running
 - [ ] Depth estimation integrated
-- [ ] GPU-accelerated obstacle avoidance
+- [ ] GPU-accelerated obstacle detection
 - [ ] Completed all exercises
 
 ### 04 – System Integration

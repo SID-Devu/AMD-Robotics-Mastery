@@ -100,7 +100,11 @@ class GPIOPin:
 
 
 class MotorDriver:
-    """Control DC motors via GPIO + PWM."""
+    """Control DC motors via GPIO + PWM.
+
+    Note: On real hardware, prefer a motor controller IC (e.g., L298N, DRV8833)
+    over direct GPIO. This example shows the control interface pattern.
+    """
 
     def __init__(self, pin_fwd: int, pin_rev: int, pin_en: int):
         self.fwd = GPIOPin(pin_fwd, "out")

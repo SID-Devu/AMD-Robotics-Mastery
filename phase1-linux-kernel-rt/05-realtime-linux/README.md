@@ -174,6 +174,7 @@ kill %1  # Stop stress test
 #include <math.h>
 #include <errno.h>
 #include <getopt.h>
+#include <sys/mman.h>
 
 #define MAX_HIST_US  500    /* Histogram up to 500μs */
 #define NSEC_PER_SEC 1000000000LL
@@ -337,30 +338,32 @@ static void print_report(struct rt_config *cfg)
 {
     struct rt_stats *s = &cfg->stats;
     double avg_us = (double)s->sum_ns / s->count / NSEC_PER_US;
-    double stddev_us = sqrt((double)s->sum_sq_ns / s->count - avg_us * avg_us);
+    double avg_ns = (double)s->sum_ns / s->count;
+    double variance_ns2 = (double)s->sum_sq_ns / s->count - avg_ns * avg_ns;
+    double stddev_us = sqrt(variance_ns2 > 0 ? variance_ns2 : 0) / NSEC_PER_US;
 
     printf("\n");
     printf("╔══════════════════════════════════════════════════════╗\n");
     printf("║          REAL-TIME LATENCY REPORT                   ║\n");
     printf("╠══════════════════════════════════════════════════════╣\n");
-    printf("║  Period:      %6d μs (%d Hz)                     \n",
+    printf("║  Period:      %6d μs (%d Hz)                     ║\n",
            cfg->period_us, 1000000 / cfg->period_us);
-    printf("║  Duration:    %6d seconds                        \n",
+    printf("║  Duration:    %6d seconds                        ║\n",
            cfg->duration_sec);
-    printf("║  Iterations:  %6lu                                \n",
+    printf("║  Iterations:  %6lu                                ║\n",
            s->count);
-    printf("║  CPU:         %6d                                \n",
+    printf("║  CPU:         %6d                                ║\n",
            cfg->cpu >= 0 ? cfg->cpu : -1);
-    printf("║  Priority:    %6d (SCHED_FIFO)                   \n",
+    printf("║  Priority:    %6d (SCHED_FIFO)                   ║\n",
            cfg->priority);
     printf("╠══════════════════════════════════════════════════════╣\n");
-    printf("║  Min latency:    %8lld μs                       \n",
+    printf("║  Min latency:    %8lld μs                       ║\n",
            s->min_ns / NSEC_PER_US);
-    printf("║  Avg latency:    %8.1f μs                       \n", avg_us);
-    printf("║  Max latency:    %8lld μs   ← MOST IMPORTANT   \n",
+    printf("║  Avg latency:    %8.1f μs                       ║\n", avg_us);
+    printf("║  Max latency:    %8lld μs   ← MOST IMPORTANT   ║\n",
            s->max_ns / NSEC_PER_US);
-    printf("║  Std deviation:  %8.1f μs                       \n", stddev_us);
-    printf("║  Overruns:       %8lu (> %dμs)                  \n",
+    printf("║  Std deviation:  %8.1f μs                       ║\n", stddev_us);
+    printf("║  Overruns:       %8lu (> %dμs)                  ║\n",
            s->overruns, cfg->threshold_us);
     printf("╠══════════════════════════════════════════════════════╣\n");
 

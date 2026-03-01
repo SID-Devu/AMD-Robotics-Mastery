@@ -58,14 +58,14 @@ ros2 node info /node_name                 # Node details
 # ---- Topics ----
 ros2 topic list                           # List topics
 ros2 topic echo /topic                    # Subscribe
-ros2 topic pub /topic std_msgs/String "data: 'hello'"
+ros2 topic pub /topic std_msgs/msg/String "data: 'hello'"
 ros2 topic hz /topic                      # Publish rate
 ros2 topic bw /topic                      # Bandwidth
 ros2 topic info /topic -v                 # Type + QoS
 
 # ---- Services ----
 ros2 service list                         # List services
-ros2 service call /srv std_srvs/Trigger   # Call service
+ros2 service call /srv std_srvs/srv/Trigger   # Call service
 
 # ---- Parameters ----
 ros2 param list /node                     # List params

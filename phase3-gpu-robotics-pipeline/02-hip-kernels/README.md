@@ -193,9 +193,9 @@ __global__ void sobel_edge(
     int y = blockIdx.y * blockDim.y + threadIdx.y;
 
     if (x > 0 && x < width - 1 && y > 0 && y < height - 1) {
-        // Sobel X kernel:  [-1 0 1]  [-1 -2 -1]
-        //                  [-2 0 2]  [ 0  0  0]
-        //                  [-1 0 1]  [ 1  2  1]
+        // Sobel X kernel:  [-1 0 1]  Sobel Y kernel: [-1 -2 -1]
+        //                  [-2 0 2]                   [ 0  0  0]
+        //                  [-1 0 1]                   [ 1  2  1]
 
         int gx = -input[(y-1)*width + (x-1)] + input[(y-1)*width + (x+1)]
                - 2*input[y*width + (x-1)]    + 2*input[y*width + (x+1)]

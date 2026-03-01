@@ -41,10 +41,10 @@ int main()
     printf("GPU: %s\n", prop.name);
     printf("Compute units: %d\n", prop.multiProcessorCount);
     printf("Max threads per block: %d\n", prop.maxThreadsPerBlock);
-    printf("Wavefront size: %d\n", prop.warpSize);  // 64 for AMD
+    printf("Wavefront size: %d\n", prop.warpSize);  // 64 for CDNA/GCN; RDNA supports wave32/wave64, HIP reports 64
     printf("Global memory: %.1f GB\n",
            prop.totalGlobalMem / (1024.0 * 1024.0 * 1024.0));
-    printf("LDS per CU: %zu KB\n", prop.sharedMemPerBlock / 1024);
+    printf("Shared memory per block: %zu KB\n", prop.sharedMemPerBlock / 1024);
     printf("\n");
 
     // Launch kernel: <<<num_blocks, threads_per_block>>>
@@ -84,7 +84,7 @@ CPU Memory                    GPU Memory
 │                │           │  │ Registers                │   │
 │                │           │  │ - Per thread             │   │
 │                │           │  │ - Fastest (0 latency)    │   │
-│                │           │  │ - Limited (~256 per CU)  │   │
+│                │           │  │ - Limited (~256 per thread)│  │
 │                │           │  └──────────────────────────┘   │
 └────────────────┘           └─────────────────────────────────┘
 
@@ -138,13 +138,16 @@ __global__ void scale_kernel(float *data, int n, float factor)
 double measure_transfer(float *h_data, float *d_data, size_t bytes,
                         hipMemcpyKind kind, int iterations)
 {
+    void *dst = (kind == hipMemcpyHostToDevice) ? (void*)d_data : (void*)h_data;
+    const void *src = (kind == hipMemcpyHostToDevice) ? (const void*)h_data : (const void*)d_data;
+
     // Warmup
-    hipMemcpy(d_data, h_data, bytes, kind);
+    hipMemcpy(dst, src, bytes, kind);
     hipDeviceSynchronize();
 
     auto start = std::chrono::high_resolution_clock::now();
     for (int i = 0; i < iterations; i++) {
-        hipMemcpy(d_data, h_data, bytes, kind);
+        hipMemcpy(dst, src, bytes, kind);
     }
     hipDeviceSynchronize();
     auto end = std::chrono::high_resolution_clock::now();

@@ -202,8 +202,8 @@ private:
             elapsed).count();
 
         RCLCPP_DEBUG(get_logger(),
-                      "[Camera] Processed %ux%u in %ldms",
-                      msg->width, msg->height, ms);
+                      "[Camera] Processed %ux%u in %ldms (checksum=%zu)",
+                      msg->width, msg->height, ms, pixel_sum);
     }
 
     // ── State callbacks (exclusive group) ──

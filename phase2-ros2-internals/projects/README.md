@@ -52,6 +52,7 @@ Build a real-time multi-sensor pipeline that processes camera, LiDAR, and IMU da
 #include <rclcpp/rclcpp.hpp>
 #include <rclcpp_components/register_node_macro.hpp>
 #include <sensor_msgs/msg/image.hpp>
+#include <cmath>
 
 namespace robotics_mastery {
 
@@ -86,7 +87,7 @@ public:
             msg->data.resize(width_ * height_ * 3);
 
             // Simulate scene with a moving object
-            int cx = (width_ / 2) + (100 * sin(frame_ * 0.05));
+            int cx = (width_ / 2) + (100 * std::sin(frame_ * 0.05));
             int cy = height_ / 2;
             for (int y = cy - 20; y < cy + 20 && y < height_; y++) {
                 for (int x = cx - 20; x < cx + 20 && x < width_; x++) {
@@ -151,8 +152,8 @@ public:
                 msg.header.frame_id = "imu_link";
 
                 // Simulated motion: gentle turn
-                msg.angular_velocity.z = 0.1 * sin(t_ * 0.3) + noise_(gen_);
-                msg.linear_acceleration.x = 0.2 * cos(t_ * 0.1) + noise_(gen_);
+                msg.angular_velocity.z = 0.1 * std::sin(t_ * 0.3) + noise_(gen_);
+                msg.linear_acceleration.x = 0.2 * std::cos(t_ * 0.1) + noise_(gen_);
                 msg.linear_acceleration.y = noise_(gen_);
                 msg.linear_acceleration.z = 9.81 + noise_(gen_);
 

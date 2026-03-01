@@ -59,7 +59,7 @@ Only a pointer (8 bytes) is transferred.
 
 ```bash
 # Ubuntu
-sudo apt install ros-humble-rmw-iceoryx2-cpp
+sudo apt install ros-humble-rmw-iceoryx-cpp
 
 # Or build from source
 cd ~/ros2_ws/src
@@ -76,7 +76,7 @@ iox-roudi &
 ### Use iceoryx as RMW
 
 ```bash
-export RMW_IMPLEMENTATION=rmw_iceoryx2_cpp
+export RMW_IMPLEMENTATION=rmw_iceoryx_cpp
 
 # Now all ROS 2 communication uses shared memory!
 ros2 run robotics_mastery sensor_publisher
@@ -317,8 +317,6 @@ Measures latency for:
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import Image
-from std_msgs.msg import Header
-import time
 import numpy as np
 from dataclasses import dataclass, field
 
@@ -433,7 +431,7 @@ export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 python3 transport_benchmark.py
 
 # With iceoryx
-export RMW_IMPLEMENTATION=rmw_iceoryx2_cpp
+export RMW_IMPLEMENTATION=rmw_iceoryx_cpp
 python3 transport_benchmark.py
 
 # Compare results

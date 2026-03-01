@@ -418,7 +418,7 @@ Socket 0 (CPU cores 0-7)         Socket 1 (CPU cores 8-15)
 │  Cores  │  L3 Cache │          │  Cores  │  L3 Cache │
 │  0-7    │  32 MB    │          │  8-15   │  32 MB    │
 ├─────────┴───────────┤          ├─────────┴───────────┤
-│   Local RAM (16 GB) │←─ QPI ──→│   Local RAM (16 GB) │
+│   Local RAM (16 GB) │← xGMI ──→│   Local RAM (16 GB) │
 │   Latency: ~80 ns   │  Link   │   Latency: ~80 ns   │
 │                     │         │                     │
 │   Remote access:    │         │   Remote access:    │

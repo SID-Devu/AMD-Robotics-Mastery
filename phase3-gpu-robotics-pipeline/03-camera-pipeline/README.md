@@ -176,7 +176,8 @@ public:
         *out_size = buf.bytesused;
         const void *data = buffers_[buf.index].start;
 
-        // Re-queue the buffer for reuse
+        // NOTE: Caller must copy/process data before calling capture_frame() again.
+        // Re-queue the buffer so driver can refill it for next capture.
         ioctl(fd_, VIDIOC_QBUF, &buf);
 
         return data;

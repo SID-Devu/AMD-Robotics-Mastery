@@ -160,8 +160,7 @@ ros2 run rclcpp_components component_container
 
 # Load components (in another terminal)
 ros2 component load /ComponentManager \
-    robotics_mastery perception_component \
-    robotics_mastery::PerceptionComponent
+    robotics_mastery robotics_mastery::PerceptionComponent
 
 # List loaded components
 ros2 component list

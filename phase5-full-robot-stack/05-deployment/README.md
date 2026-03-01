@@ -130,8 +130,6 @@ exec "$@"
 ### `docker-compose.yml`
 
 ```yaml
-version: '3.8'
-
 services:
   robot-core:
     build:
@@ -142,9 +140,6 @@ services:
     network_mode: host      # Share host network for DDS
     
     volumes:
-      # Hardware access
-      - /dev:/dev
-      - /sys:/sys
       # GPU access
       - /dev/kfd:/dev/kfd
       - /dev/dri:/dev/dri
@@ -226,7 +221,9 @@ ExecStop=/usr/bin/docker compose \
 # Restart policy
 Restart=on-failure
 RestartSec=10
-StartLimitInterval=300
+# Note: StartLimitIntervalSec and StartLimitBurst belong in [Unit] section
+# for systemd v230+. Placed here for single-file readability.
+StartLimitIntervalSec=300
 StartLimitBurst=5
 
 # Resource limits
@@ -344,7 +341,6 @@ jobs:
 
 ```yaml
 # Deploy with: docker compose -f monitoring_stack.yml up -d
-version: '3.8'
 
 services:
   # ---- Prometheus: Metrics Collection ----

@@ -331,9 +331,9 @@ def demo_pid_step_response():
     ss_error = abs(pos[-1] - setpoint)
 
     print(f"\nStep Response Analysis (Kp={Kp}, Ki={Ki}, Kd={Kd}):")
-    print(f"  Rise time (10→90%):  {rise_time:.3f} s")
+    print(f"  Rise time (0→90%):   {rise_time:.3f} s" if rise_time is not None else "  Rise time (0→90%):   N/A (never reached 90%)")
     print(f"  Overshoot:           {overshoot:.1f}%")
-    print(f"  Settling time (2%):  {settling_time:.3f} s")
+    print(f"  Settling time (2%):  {settling_time:.3f} s" if settling_time is not None else "  Settling time (2%):  0.000 s (never exceeded 2% band)")
     print(f"  Steady-state error:  {ss_error:.6f}")
     print(f"  Final position:      {pos[-1]:.6f}")
 
@@ -354,12 +354,14 @@ Step 2: Increase Kp until sustained oscillation → Ku (ultimate gain)
 Step 3: Measure oscillation period → Tu
 
 ┌─────────────┬──────────┬──────────┬──────────┐
-│ Controller  │   Kp     │   Ki     │   Kd     │
+│ Controller  │   Kp     │   Ti     │   Td     │
 ├─────────────┼──────────┼──────────┼──────────┤
-│ P           │ 0.5·Ku   │   0      │   0      │
-│ PI          │ 0.45·Ku  │ 1.2/Tu   │   0      │
-│ PID         │ 0.6·Ku   │ 2.0/Tu   │ Tu/8     │
+│ P           │ 0.5·Ku   │   ∞      │   0      │
+│ PI          │ 0.45·Ku  │ Tu/1.2   │   0      │
+│ PID         │ 0.6·Ku   │  Tu/2    │  Tu/8    │
 └─────────────┴──────────┴──────────┴──────────┘
+
+Where Ki = Kp/Ti and Kd = Kp·Td in parallel form.
 ```
 
 ---
@@ -393,6 +395,7 @@ This gives smoother, more precise control than a single PID.
 
 import numpy as np
 import matplotlib.pyplot as plt
+from pid_controller import PIDController  # From earlier in this lesson
 
 
 class CascadePID:

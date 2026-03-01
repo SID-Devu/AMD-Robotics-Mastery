@@ -117,7 +117,7 @@ You will learn **every layer**.
 | 25 | Navigation stack (Nav2, costmaps, planners) | Autonomous navigation |
 | 26 | GPU-accelerated perception (real-time detection) | AMD perception pipeline |
 | 27 | System integration and testing | Integrated robot system |
-| 28 | Deployment (Docker, systemd, Yocto) | Production deployment |
+| 28 | Deployment (Docker, systemd, OTA updates) | Production deployment |
 
 📁 **[Start Phase 5 →](phase5-full-robot-stack/)**
 
@@ -169,9 +169,9 @@ Use [PROGRESS.md](PROGRESS.md) to check off what you've completed.
 
 | Category | Technologies |
 |----------|-------------|
-| **OS** | Linux kernel, systemd, PREEMPT_RT, Yocto |
+| **OS** | Linux kernel, systemd, PREEMPT_RT |
 | **Languages** | C, C++, Python, HIP (CUDA-like) |
-| **Robotics** | ROS 2 (Humble/Iron/Jazzy), Nav2, MoveIt2 |
+| **Robotics** | ROS 2 (Humble/Iron/Jazzy), Nav2, Gazebo |
 | **GPU** | ROCm, HIP, MIGraphX, rocBLAS |
 | **ML/AI** | ONNX Runtime, OpenCV, PyTorch |
 | **Networking** | DDS, CAN bus, SPI, I2C, V4L2 |

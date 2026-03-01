@@ -148,7 +148,7 @@ static struct sensor_device *sensor_dev;
 
 static void generate_sensor_data(struct sensor_device *dev)
 {
-    u8 noise[14];   /* 7 x 2-byte noise values */
+    u8 noise[7];    /* 7 x 1-byte noise values, cast to s8 for +/- range */
     get_random_bytes(noise, sizeof(noise));
 
     /*

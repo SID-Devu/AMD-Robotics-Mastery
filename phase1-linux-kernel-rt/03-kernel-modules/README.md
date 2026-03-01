@@ -344,8 +344,6 @@ static int __init proc_info_init(void)
 
 static void __exit proc_info_exit(void)
 {
-    proc_remove(proc_find(NULL, "robot_info")); /* Wait, this is wrong */
-    /* Correct way: */
     remove_proc_entry("robot_info", NULL);
 
     printk(KERN_INFO "proc_info: Removed /proc/robot_info\n");

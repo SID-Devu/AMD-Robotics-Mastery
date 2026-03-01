@@ -481,10 +481,10 @@ class ServiceRobot(Node):
                     'class': det.results[0].hypothesis.class_id,
                     'confidence': det.results[0].hypothesis.score,
                     'bbox': [
-                        det.bbox.center.position.x - det.bbox.size_x/2,
-                        det.bbox.center.position.y - det.bbox.size_y/2,
-                        det.bbox.center.position.x + det.bbox.size_x/2,
-                        det.bbox.center.position.y + det.bbox.size_y/2,
+                        det.bbox.center.x - det.bbox.size_x/2,
+                        det.bbox.center.y - det.bbox.size_y/2,
+                        det.bbox.center.x + det.bbox.size_x/2,
+                        det.bbox.center.y + det.bbox.size_y/2,
                     ],
                 })
 
@@ -492,7 +492,7 @@ class ServiceRobot(Node):
         """Monitor battery level."""
         self.health.battery_percent = msg.data
         if msg.data < 20 and self.mission != Mission.CHARGE:
-            self.get_logger().warn(
+            self.get_logger().warning(
                 f"Battery low: {msg.data:.0f}%")
             self.mission = Mission.CHARGE
 

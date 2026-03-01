@@ -147,9 +147,11 @@ class SensorFusionEKF:
         theta = self.x[4]
 
         # Encoder measures speed in robot's forward direction
+        # h(x) = cos(theta)*vx + sin(theta)*vy  (nonlinear in theta)
         H = np.zeros((1, 6))
-        H[0, 2] = np.cos(theta)  # vx component
-        H[0, 3] = np.sin(theta)  # vy component
+        H[0, 2] = np.cos(theta)   # ∂h/∂vx
+        H[0, 3] = np.sin(theta)   # ∂h/∂vy
+        H[0, 4] = -np.sin(theta) * self.x[2] + np.cos(theta) * self.x[3]  # ∂h/∂θ
 
         R = np.array([[noise**2]])
         z = np.array([velocity])

@@ -346,7 +346,7 @@ int main()
     size_t bytes = N * sizeof(float);
 
     hipMalloc(&d_data, bytes);
-    hipMalloc(&d_out, 1024 * sizeof(float));
+    hipMalloc(&d_out, 1024 * 256 * sizeof(float));
 
     // Initialize
     float *h_data = new float[N];

@@ -115,6 +115,7 @@ Priority Hierarchy:
 #include <sched.h>
 #include <time.h>
 #include <errno.h>
+#include <sys/resource.h>
 
 #define NUM_ITERATIONS  1000000
 #define NUM_THREADS     4
@@ -399,7 +400,7 @@ from typing import List, Optional
 # Low-level scheduling interface using ctypes
 #
 # We call the C library directly to show how it works.
-# In production, you might use the `os` module or `sched` crate.
+# In production, you might use the `os.sched_*` functions or `psutil` module.
 # ============================================================
 
 # Load C library

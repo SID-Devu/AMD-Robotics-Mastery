@@ -28,7 +28,7 @@ import torch
 import torchvision.models as models
 
 # Load pretrained model
-model = models.mobilenet_v2(pretrained=True)
+model = models.mobilenet_v2(weights=models.MobileNet_V2_Weights.DEFAULT)
 model.eval()
 
 # Create dummy input (batch=1, channels=3, height=224, width=224)
@@ -100,7 +100,7 @@ int main(int argc, char *argv[])
     migraphx_onnx_options_create(&onnx_options);
 
     printf("Parsing ONNX model...\n");
-    migraphx_parse_onnx(model_path, onnx_options, &program);
+    migraphx_parse_onnx(&program, model_path, onnx_options);
     migraphx_onnx_options_destroy(onnx_options);
 
     // 2. Compile for AMD GPU
@@ -143,28 +143,28 @@ int main(int argc, char *argv[])
 
     // Warmup
     for (int i = 0; i < 5; i++) {
-        migraphx_arguments_t args;
-        migraphx_arguments_create(&args);
+        migraphx_program_parameters_t args;
+        migraphx_program_parameters_create(&args);
 
         // Create argument shape and data
         size_t lens[] = {1, 3, 224, 224};
         size_t strides[] = {3*224*224, 224*224, 224, 1};
         migraphx_shape_t shape;
-        migraphx_shape_create(&shape, migraphx_shape_float_type,
+        migraphx_shape_create_with_strides(&shape, migraphx_shape_float_type,
                                lens, 4, strides, 4);
 
         migraphx_argument_t arg;
         migraphx_argument_create(&arg, shape, input_data.data());
 
         const char *name = "input";
-        migraphx_arguments_add(args, name, arg);
+        migraphx_program_parameters_add(args, name, arg);
 
         migraphx_arguments_t results;
         migraphx_program_run(program, args, &results);
 
         migraphx_argument_destroy(arg);
         migraphx_shape_destroy(shape);
-        migraphx_arguments_destroy(args);
+        migraphx_program_parameters_destroy(args);
         migraphx_arguments_destroy(results);
     }
 
@@ -173,27 +173,27 @@ int main(int argc, char *argv[])
     auto start = std::chrono::high_resolution_clock::now();
 
     for (int i = 0; i < ITERATIONS; i++) {
-        migraphx_arguments_t args;
-        migraphx_arguments_create(&args);
+        migraphx_program_parameters_t args;
+        migraphx_program_parameters_create(&args);
 
         size_t lens[] = {1, 3, 224, 224};
         size_t strides[] = {3*224*224, 224*224, 224, 1};
         migraphx_shape_t shape;
-        migraphx_shape_create(&shape, migraphx_shape_float_type,
+        migraphx_shape_create_with_strides(&shape, migraphx_shape_float_type,
                                lens, 4, strides, 4);
 
         migraphx_argument_t arg;
         migraphx_argument_create(&arg, shape, input_data.data());
 
         const char *name = "input";
-        migraphx_arguments_add(args, name, arg);
+        migraphx_program_parameters_add(args, name, arg);
 
         migraphx_arguments_t results;
         migraphx_program_run(program, args, &results);
 
         migraphx_argument_destroy(arg);
         migraphx_shape_destroy(shape);
-        migraphx_arguments_destroy(args);
+        migraphx_program_parameters_destroy(args);
         migraphx_arguments_destroy(results);
     }
 

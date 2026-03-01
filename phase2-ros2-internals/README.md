@@ -55,7 +55,7 @@ Every robot has the same problems:
 | 1 | ROS 2 Foundations | Custom message types, services, actions |
 | 2 | DDS & Quality of Service | QoS-aware sensor pipeline |
 | 3 | Executors & Callbacks | Custom executor with RT support |
-| 4 | Zero-Copy Transport | Zero-copy camera pipeline |
+| 4 | Component Architecture & Zero-Copy | Composable nodes, zero-copy pipeline |
 | 5 | Project | Full perception pipeline with GPU |
 
 ---

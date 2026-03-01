@@ -246,9 +246,9 @@ class GPUPerceptionNode(Node):
 
         for det in detections:
             d = Detection2D()
-            d.bbox.center.position.x = \
+            d.bbox.center.x = \
                 (det['bbox'][0] + det['bbox'][2]) / 2
-            d.bbox.center.position.y = \
+            d.bbox.center.y = \
                 (det['bbox'][1] + det['bbox'][3]) / 2
             d.bbox.size_x = det['bbox'][2] - det['bbox'][0]
             d.bbox.size_y = det['bbox'][3] - det['bbox'][1]

@@ -31,8 +31,8 @@ Your Node          ROS 2 Layers             Network
 
 | Implementation | Default? | Strengths | Use Case |
 |----------------|----------|-----------|----------|
-| **CycloneDDS** | ROS 2 Humble+ | Lightweight, low latency | Default choice |
-| **FastDDS** | ROS 2 Foxy | Feature-rich, well documented | Complex QoS |
+| **CycloneDDS** | Galactic, Humble+ (default) | Lightweight, low latency | Real-time robotics |
+| **FastDDS** | Foxy (was default) | Feature-rich, well documented | Alternative choice |
 | **Connext** | Never default | Commercial, certified | Safety-critical |
 
 ```bash
@@ -296,8 +296,8 @@ int main(int argc, char *argv[])
 ### CycloneDDS Configuration
 
 ```xml
-<!-- cyclonedds.xml — CycloneDDS configuration for robotics -->
 <?xml version="1.0" encoding="UTF-8" ?>
+<!-- cyclonedds.xml — CycloneDDS configuration for robotics -->
 <CycloneDDS xmlns="https://cdds.io/config">
   <Domain id="any">
     <General>
